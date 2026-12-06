@@ -1,7 +1,6 @@
-printf "venv/\n.env\n__pycache__/\n" > .gitignorecar
 
 .env
+venv/
 __pycache__/
 *.py[cod]
 .venv/
-venv/
