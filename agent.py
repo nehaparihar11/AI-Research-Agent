@@ -222,6 +222,7 @@ def process_search_results(result, source_records):
     "Academic or research source",
     "Academic institution",
     "Educational resource"
+    "Recognized business publication",
 }
 
     processed_blocks = []
@@ -273,12 +274,14 @@ def process_search_results(result, source_records):
 # 6. BUILD FINAL SOURCES SECTION
 # --------------------------------------------------
 
+
 def build_sources_section(source_records):
 
     if not source_records:
         return (
             "\n\n## 4. Sources\n\n"
-            "No verified and recognized sources were found."
+            "No verified and recognized sources were found. "
+            "Try another research query."
         )
 
     section = "\n\n## 4. Sources\n\n"
@@ -286,8 +289,8 @@ def build_sources_section(source_records):
     for source in source_records:
 
         section += (
-            f'{source["id"]}. **{source["title"]}**\n\n'
-            f'   {source["url"]}\n\n'
+            f'{source["id"]}. '
+            f'**[{source["title"]}]({source["url"]})**\n\n'
             f'   Source type: {source["source_type"]}\n\n'
         )
 
@@ -400,8 +403,8 @@ def run_agent(
 
             if verbose:
                 print("[DEBUG] Gemini Response:")
-                print(response)
 
+                print(response)
             if not response.candidates:
                 return "Error: Gemini did not return a response."
 
