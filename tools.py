@@ -155,7 +155,7 @@ def verify_url(url):
     try:
         response = requests.get(
             url,
-            timeout=8,
+            timeout=12,
             allow_redirects=True,
             stream=True,
             headers={
@@ -166,13 +166,11 @@ def verify_url(url):
         status_code = response.status_code
         response.close()
 
-        # Only HTTP 200 is treated as verified.
-        if status_code == 200:
-            return "Verified: HTTP 200"
+        # Accept successful HTTP responses (200–299).
+        if 200 <= status_code < 300:
+            return f"Verified: HTTP {status_code}"
 
-        return (
-            f"Not verified: HTTP {status_code}"
-        )
+        return f"Not verified: HTTP {status_code}"
 
     except requests.RequestException as error:
         return f"Unverified: {error}"

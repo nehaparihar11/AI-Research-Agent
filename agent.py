@@ -190,7 +190,7 @@ def extract_source_blocks(result):
             "url": url,
             "status": status,
             "source_type": source_type,
-            "verified": status == "Verified: HTTP 200",
+            "verified": status.startswith("Verified: HTTP "),
             "block": block.strip()
         })
 
