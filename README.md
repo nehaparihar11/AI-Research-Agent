@@ -1,71 +1,97 @@
-# Research AI Agent
+# My Research AI Agent
 
-## 1. Project Introduction
+An AI-powered research assistant built with Python, Google Gemini, and Tavily Search API. It researches user questions using web search and generates structured research reports.
 
-The **Research AI Agent** is a Python-based AI application that automatically researches user-provided topics using Google's Gemini API and Tavily Web Search.
+## 1. Project Overview
 
-It works as an AI agent that can understand a research question, decide when to search the web, collect relevant information, and generate a structured research report with source references.
+**My Research AI Agent** is a Python-based application designed to automate web-based research.
+
+The application uses Google's Gemini API to understand research questions, decide when external information is needed, and interact with the Tavily Search API to retrieve relevant information.
+
+It processes search results and generates structured research reports with numbered in-text citations.
 
 ## 2. Project Objectives
 
-- Build an AI agent using Python and a Large Language Model.
+- Build an AI agent using Python and a Large Language Model (LLM).
 - Understand and implement the AI agent loop.
-- Integrate Gemini API for intelligent responses.
-- Use Tavily API for web searching.
-- Collect information from official and academic sources.
-- Verify URL accessibility and classify sources.
-- Generate research reports with numbered citations.
+- Integrate Google Gemini for reasoning and tool calling.
+- Integrate Tavily for web search.
+- Retrieve information from relevant online sources.
+- Check URL accessibility.
+- Process and classify search results.
+- Generate structured research reports.
 
 ## 3. Technologies Used
 
 | Technology | Purpose |
 |---|---|
 | Python | Main programming language |
-| Google Gemini API | AI model and reasoning |
+| Google Gemini API | AI reasoning and response generation |
 | Tavily API | Web search |
+| Google GenAI SDK | Gemini integration |
 | Requests | URL accessibility checking |
 | python-dotenv | Environment variable management |
-| Google GenAI SDK | Gemini integration |
 
-## 4. Project Features
+## 4. Key Features
 
-- **AI-powered research:** Accepts research questions in natural language.
-- **Web search:** Searches the internet using Tavily.
-- **Source classification:** Categorizes official, educational, government, and academic sources.
-- **URL checking:** Checks whether source URLs are accessible.
-- **Duplicate detection:** Avoids assigning multiple source IDs to the same normalized URL.
-- **Citation management:** Assigns numbered source IDs and removes invalid citation numbers.
-- **Research report generation:** Produces an introduction, main findings, conclusion, and sources.
-- **Multi-step agent loop:** Allows Gemini to request additional searches before generating its final answer.
+- **AI-powered research:** Accepts natural-language research questions.
+- **Intelligent tool calling:** Gemini can decide when to use the web search tool.
+- **Web search integration:** Retrieves information using Tavily.
+- **Source processing:** Processes search results and source information.
+- **Source classification:** Applies domain-based rules to categorize sources.
+- **URL accessibility checking:** Attempts to verify whether source URLs are accessible.
+- **Duplicate detection:** Helps avoid duplicate source entries.
+- **Citation handling:** Supports numbered in-text citations.
+- **Multi-step agent loop:** Allows additional searches before generating a final answer.
+- **Structured reports:** Generates organized research responses.
 
 ## 5. Project Structure
 
 ```text
-ai-agent-project/
+AI-Research-Agent/
 │
-├── __pycache__/       # Automatically generated Python cache
-├── .vscode/           # VS Code editor settings
-├── venv/              # Python virtual environment
+├── .vscode/
 │
-├── .env               # API keys (keep private)
-├── .gitignore         # Files excluded from Git
+├── .gitignore
+├── README.md
+├── requirements.txt
 │
-├── agent.py           # Main AI agent logic and agent loop
-├── ai-agent.py        # Additional Python agent script
-├── main.py            # Main program entry point
+├── main.py
+├── agent.py
+├── tools.py
+├── ai-agent.py
 │
-├── test_setup.py      # Environment setup testing
-├── test_tools.py      # Web search tool testing
-├── tools.py           # Tavily search and source processing
-│
-└── README.md          # Project documentation
+├── test_setup.py
+└── test_tools.py
 ```
+
+**File descriptions:**
+
+| File | Description |
+|---|---|
+| main.py | Main program entry point |
+| agent.py | Gemini integration and agent loop |
+| tools.py | Tavily search and source processing |
+| ai-agent.py | Additional agent script |
+| test_setup.py | Tests Gemini setup |
+| test_tools.py | Tests web search functionality |
+| requirements.txt | Python dependencies |
+| .gitignore | Excludes private and unnecessary files |
+| README.md | Project documentation |
 
 ## 6. Installation and Setup
 
-### Step 1: Install Python
+### Step 1: Clone the repository
 
-Install Python on your computer.
+```bash
+git clone https://github.com/nehaparihar11/AI-Research-Agent.git
+```
+
+Navigate into the project directory:
+
+```bash
+cd AI-Research-Agent
+```
 
 ### Step 2: Create a virtual environment
 
@@ -79,34 +105,39 @@ Activate it on Windows Git Bash:
 source venv/Scripts/activate
 ```
 
-### Step 3: Install required packages
+### Step 3: Install dependencies
 
 ```bash
-pip install google-genai tavily-python python-dotenv requests
+pip install -r requirements.txt
 ```
 
 ### Step 4: Configure API keys
 
-Create a `.env` file in the project folder:
+Create a `.env` file in the project root directory.
+
+Add your API keys:
 
 ```env
 GEMINI_API_KEY=your_gemini_api_key
 TAVILY_API_KEY=your_tavily_api_key
 ```
 
-Replace the example values with your actual API keys.
+Obtain API keys from:
 
-**Important:** Never share your API keys or upload your `.env` file publicly.
+- Google AI Studio: https://aistudio.google.com/
+- Tavily: https://tavily.com/
 
-## 7. How to Run the Project
+**Security:** Never upload your `.env` file or expose your API keys publicly.
 
-Activate the virtual environment and execute:
+## 7. How to Run
+
+After completing the installation and configuration, run:
 
 ```bash
 python main.py
 ```
 
-The program displays:
+The application displays:
 
 ```text
 Welcome to My Research AI Agent!
@@ -115,14 +146,14 @@ Type 'quit' to exit.
 Ask a research question:
 ```
 
-Enter a research question, for example:
+Example research query:
 
 ```text
 Research the applications of Artificial Intelligence in Education.
 Prefer official educational organizations and academic research sources.
 ```
 
-To exit:
+To exit the application:
 
 ```text
 quit
@@ -130,112 +161,104 @@ quit
 
 ## 8. Testing
 
-### Test the web search tool
+The project includes two testing scripts.
 
-```bash
-python test_tools.py
-```
-
-This checks whether the web search tool returns usable results.
-
-### Test the environment setup
+**Test Gemini API setup:**
 
 ```bash
 python test_setup.py
 ```
 
-This runs the project's setup-check script.
+**Test Tavily web search:**
+
+```bash
+python test_tools.py
+```
+
+These scripts help check the API setup and web search functionality.
 
 ## 9. How the AI Agent Works
 
-The project follows the basic AI agent architecture:
+The application follows an iterative AI agent architecture.
 
 1. The user enters a research question.
-2. Gemini receives the question.
-3. Gemini decides whether it needs the web search tool.
-4. Python executes the requested search using Tavily.
-5. Search results are processed and returned to Gemini.
-6. Gemini can request additional searches if necessary.
-7. The agent generates a structured research report.
-8. Python adds the final numbered Sources section.
+2. Gemini receives and analyzes the question.
+3. Gemini decides whether web search is required.
+4. The agent calls the Tavily search tool.
+5. Search results are processed and checked.
+6. Results are returned to Gemini.
+7. Gemini can request additional searches.
+8. The agent generates the final research report.
 
 ### Agent Architecture
 
 ```text
-        User Research Question
-                  |
-                  v
+       User Research Question
+                 |
+                 v
              Gemini API
-                  |
-                  v
-        Does it need web search?
-                  |
-                  v
-           Tavily Web Search
-                  |
-                  v
-       Source Processing and Checking
-                  |
-                  v
-          Results sent to Gemini
-                  |
-                  v
-         More research required?
+                 |
+                 v
+        Tool Calling Decision
+                 |
+                 v
+          Tavily Web Search
+                 |
+                 v
+      Source Processing and Checking
+                 |
+                 v
+       Results Returned to Gemini
+                 |
+                 v
+        More Research Required?
              /          \
            Yes           No
             |             |
             v             v
        Search Again   Final Research
                          Report
-                            |
-                            v
-                     Numbered Sources
 ```
 
-## 10. Sample Output Format
+## 10. Sample Research Topics
 
-The generated research report follows this structure:
+The agent can be used to research topics such as:
 
-```text
-Research Title
+- Applications of Artificial Intelligence in Healthcare.
+- Applications of Python in Data Science.
+- Artificial Intelligence in Education.
+- Emerging technologies in Big Data Analytics.
 
-1. Introduction
-
-2. Main Findings
-
-   - Important finding 1
-   - Important finding 2
-   - Important finding 3
-
-3. Conclusion
-
-4. Sources
-
-   1. Source title
-      Source URL
-```
+The quality of the research depends on the search results and the availability of reliable sources.
 
 ## 11. Limitations
 
-- URL accessibility does not guarantee that a source is accurate.
-- Source classification is based on domain rules.
+- URL accessibility does not guarantee source accuracy.
+- Source classification depends on domain-based rules.
 - Some websites may block automated requests.
-- Citation-number validation does not independently verify whether every source supports its associated claim.
-- Search results depend on the availability and quality of external sources.
+- Search results depend on Tavily's available information.
+- Citation formatting does not independently guarantee that every claim is supported by its cited source.
+- Research quality depends on the information retrieved and Gemini's generated response.
 
 ## 12. Future Improvements
 
-- Add Retrieval-Augmented Generation (RAG).
-- Support research from uploaded PDF documents.
-- Add persistent conversation memory.
+- Implement Retrieval-Augmented Generation (RAG).
+- Support research using uploaded PDF documents.
+- Add persistent conversation history.
 - Develop a web-based user interface.
-- Add more research tools.
+- Integrate additional research tools.
 - Deploy the application online.
 
 ## 13. Conclusion
 
-The Research AI Agent demonstrates how Large Language Models, external tools, and Python can work together to perform multi-step research tasks.
+My Research AI Agent demonstrates how Large Language Models, external search tools, and Python can work together to automate research tasks.
 
-The project implements the fundamental concepts of AI agents, including tool calling, web search, source processing, and an iterative agent loop.
+The project implements important AI agent concepts, including tool calling, web search, source processing, and iterative reasoning.
 
-It provides a foundation for learning and developing more advanced AI-powered research applications.
+It provides a practical foundation for learning and developing more advanced AI-powered applications.
+
+---
+
+**Developer:** Neha Parihar
+
+**GitHub Repository:** https://github.com/nehaparihar11/AI-Research-Agent
