@@ -81,6 +81,15 @@ EDUCATIONAL_RESOURCE_DOMAINS = [
     "openstax.org",
 ]
 
+
+BUSINESS_RESEARCH_DOMAINS = [
+    "hbr.org",
+    "sloanreview.mit.edu",
+    "mckinsey.com",
+    "bcg.com",
+    "deloitte.com",
+]
+
 # --------------------------------------------------
 # 3. DOMAIN CHECKING
 # --------------------------------------------------
@@ -96,6 +105,7 @@ def domain_matches(host, domain):
 # 4. SOURCE CLASSIFICATION
 # --------------------------------------------------
 
+
 def classify_source(url):
 
     try:
@@ -104,41 +114,57 @@ def classify_source(url):
         if host.startswith("www."):
             host = host[4:]
 
-        # Academic research websites and repositories
         if any(
             domain_matches(host, domain)
             for domain in ACADEMIC_RESEARCH_DOMAINS
         ):
             return "Academic or research source"
 
-        # Official educational organizations
         if any(
             domain_matches(host, domain)
             for domain in EDUCATIONAL_ORGANIZATIONS
         ):
             return "Official educational organization"
 
-        # Official research repositories
         if any(
             domain_matches(host, domain)
             for domain in RESEARCH_REPOSITORIES
         ):
             return "Official research repository"
 
-        # Government and official organizations
         if any(
             domain_matches(host, domain)
             for domain in OFFICIAL_DOMAINS
         ):
             return "Official or government source"
 
-        # Academic institutions
+        if any(
+            domain_matches(host, domain)
+            for domain in OFFICIAL_DOCUMENTATION_DOMAINS
+        ):
+            return "Official technical documentation"
+
+        if any(
+            domain_matches(host, domain)
+            for domain in EDUCATIONAL_RESOURCE_DOMAINS
+        ):
+            return "Educational resource"
+
         if (
             host.endswith(".edu")
             or host.endswith(".ac.in")
             or host.endswith(".edu.in")
         ):
             return "Academic institution"
+        
+        
+        # Recognized business research publications
+        if any(
+            domain_matches(host, domain)
+            for domain in BUSINESS_RESEARCH_DOMAINS
+        ):
+            return "Recognized business publication"
+
 
         return "Other source - review before citing"
 
@@ -149,6 +175,7 @@ def classify_source(url):
 # --------------------------------------------------
 # 5. URL ACCESSIBILITY CHECK
 # --------------------------------------------------
+
 
 def verify_url(url):
 
@@ -166,14 +193,13 @@ def verify_url(url):
         status_code = response.status_code
         response.close()
 
-        # Accept successful HTTP responses (200–299).
         if 200 <= status_code < 300:
             return f"Verified: HTTP {status_code}"
 
         return f"Not verified: HTTP {status_code}"
 
-    except requests.RequestException as error:
-        return f"Unverified: {error}"
+    except requests.RequestException:
+        return "Unverified: Connection failed"
 
 
 # --------------------------------------------------
